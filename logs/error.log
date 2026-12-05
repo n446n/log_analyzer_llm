@@ -1,0 +1,102 @@
+2026-11-29 03:15:42 INFO Server started
+2026-11-29 03:15:53 INFO Request received POST /items
+2026-11-29 03:16:12 INFO Request received GET /users
+2026-11-29 03:16:46 INFO Config loaded
+2026-11-29 03:17:19 INFO Backup completed successfully
+2026-11-29 03:17:35 INFO Request received GET /users
+2026-11-29 03:18:09 INFO Request received GET /health
+2026-11-29 03:18:36 INFO Health check passed
+2026-11-29 03:18:39 INFO Config loaded
+2026-11-29 03:18:59 INFO Cache hit for key=items_list
+2026-11-29 03:19:39 INFO Request received GET /users
+2026-11-29 03:20:02 INFO Request received GET /health
+2026-11-29 03:20:06 INFO Request received GET /health
+2026-11-29 03:20:43 INFO Request received GET /health
+2026-11-29 03:21:10 INFO Database query executed
+2026-11-29 03:21:40 INFO Request received GET /health
+2026-11-29 03:22:16 INFO Cache hit for key=items_list
+2026-11-29 03:22:47 INFO Connection pool size=10
+2026-11-29 03:23:25 INFO Cache hit for key=items_list
+2026-11-29 03:23:50 INFO Cache hit for key=items_list
+2026-11-29 03:24:07 INFO Config loaded
+2026-11-29 03:24:28 INFO Request received GET /health
+2026-11-29 03:24:57 INFO Request received GET /users
+2026-11-29 03:25:11 INFO Session created for user
+2026-11-29 03:25:21 INFO Session closed for user
+2026-11-29 03:25:56 INFO Health check passed
+2026-11-29 03:26:31 INFO Database query executed
+2026-11-29 03:26:53 INFO Session created for user
+2026-11-29 03:27:33 INFO Connection pool size=10
+2026-11-29 03:28:08 INFO Backup completed successfully
+2026-11-29 03:28:48 INFO Request received GET /items
+2026-11-29 03:29:21 INFO Cache hit for key=items_list
+2026-11-29 03:29:49 INFO Health check passed
+2026-11-29 03:30:03 INFO Scheduled job completed
+2026-11-29 03:30:41 INFO Scheduled job completed
+2026-11-29 03:30:49 INFO Config loaded
+2026-11-29 03:31:24 INFO Request received GET /users
+2026-11-29 03:31:37 INFO Backup completed successfully
+2026-11-29 03:32:03 INFO Connection pool size=10
+2026-11-29 03:32:07 INFO Connection pool size=10
+2026-11-29 03:32:12 INFO Session created for user
+2026-11-29 03:32:52 INFO Backup completed successfully
+2026-11-29 03:33:05 INFO Response sent status=201
+2026-11-29 03:33:40 INFO Cache hit for key=items_list
+2026-11-29 03:33:43 INFO Database query executed
+2026-11-29 03:34:20 INFO Cache hit for key=items_list
+2026-11-29 03:34:48 INFO Scheduled job completed
+2026-11-29 03:35:27 INFO Scheduled job completed
+2026-11-29 03:35:59 INFO Cache refreshed
+2026-11-29 03:36:37 INFO Request received GET /health
+2026-11-29 03:37:04 INFO Response sent status=200
+2026-11-29 03:37:40 INFO Database query executed
+2026-11-29 03:38:10 INFO Request received GET /items
+2026-11-29 03:38:43 INFO Scheduled job completed
+2026-11-29 03:39:22 INFO Database query executed
+2026-11-29 03:39:57 INFO Health check passed
+2026-11-29 03:40:31 INFO Scheduled job completed
+2026-11-29 03:41:00 INFO Scheduled job completed
+2026-11-29 03:41:03 INFO Session closed for user
+2026-11-29 03:41:35 INFO Request received GET /health
+2026-11-29 03:41:52 INFO Response sent status=201
+2026-11-29 03:42:10 INFO Request received POST /items
+2026-11-29 03:42:15 WARNING Database response slow time=4.8s
+2026-11-29 03:42:25 WARNING Retrying database connection attempt=1
+2026-11-29 03:42:40 ERROR Database connection failed timeout=30s
+2026-11-29 03:42:41 ERROR Response sent status=500
+2026-11-29 03:42:55 INFO Database connection restored
+2026-11-29 03:43:22 INFO Request received GET /health
+2026-11-29 03:43:42 INFO Cache hit for key=items_list
+2026-11-29 03:44:02 INFO Request received GET /users
+2026-11-29 03:44:16 INFO Scheduled job completed
+2026-11-29 03:44:37 INFO Request received POST /items
+2026-11-29 03:44:50 INFO Response sent status=201
+2026-11-29 03:45:09 INFO Response sent status=201
+2026-11-29 03:45:29 INFO Session created for user
+2026-11-29 03:46:01 INFO Session closed for user
+2026-11-29 03:46:35 INFO Connection pool size=10
+2026-11-29 03:46:45 INFO Request received GET /health
+2026-11-29 03:47:07 INFO Backup completed successfully
+2026-11-29 03:47:31 INFO Health check passed
+2026-11-29 03:47:46 INFO Cache refreshed
+2026-11-29 03:47:55 INFO Cache refreshed
+2026-11-29 03:48:30 INFO Database query executed
+2026-11-29 03:49:00 INFO Request received GET /health
+2026-11-29 03:49:17 INFO Request received GET /health
+2026-11-29 03:49:45 INFO Response sent status=200
+2026-11-29 03:49:50 INFO Response sent status=201
+2026-11-29 03:50:21 INFO Health check passed
+2026-11-29 03:50:58 INFO Cache hit for key=items_list
+2026-11-29 03:51:34 INFO Config loaded
+2026-11-29 03:51:51 INFO Request received GET /health
+2026-11-29 03:52:19 INFO Session closed for user
+2026-11-29 03:52:49 INFO Request received GET /items
+2026-11-29 03:53:11 INFO Response sent status=200
+2026-11-29 03:53:27 INFO Request received GET /items
+2026-11-29 03:53:49 INFO Request received POST /items
+2026-11-29 03:53:56 INFO Session created for user
+2026-11-29 03:54:18 INFO Response sent status=201
+2026-11-29 03:54:47 INFO Cache refreshed
+2026-11-29 03:54:58 INFO Request received GET /health
+2026-11-29 03:55:36 INFO Request received GET /items
+2026-11-29 03:56:16 INFO Database query executed
