@@ -1,8 +1,8 @@
 # Log Analyzer API
 
-ログのテキストを送ると、ERROR / WARNING / CRITICAL の行を抜き出すAPIです。ログにエラーがあるときだけLLMで分析します。  
-エラーが無い場合はLLMまでいかないので料金が発生しません。
-結果はSQliteの履歴テーブルに保存します。
+logs フォルダに置いた複数のログファイルから、ERROR / WARNING / CRITICAL の行だけを抜き出し、LLMで原因の候補を分析するAPIです。
+エラーが無いファイルはLLMまでいかないので、料金が発生しません。
+結果はファイルごとに、SQLiteの履歴テーブルに保存します。
 
 ## 作った理由
 
@@ -40,7 +40,14 @@
 python -m pip install -r requirements.txt
 ```
 
-### 2. 起動
+### 2. APIキーの設定
+
+```bash
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
+```
+- LLM分析には Claude API のキーが必要です（テストはキー不要で動きます）
+
+### 3. 起動
 
 ```bash
 python -m uvicorn api_analyzer:app --reload
@@ -52,7 +59,7 @@ logs フォルダに、分析したい .log ファイルを置く
 ブラウザで http://127.0.0.1:8000/docs を開くと、すべての機能を画面から試せます。  
 初回起動時に analysis.db が自動で作られます。
 
-### 3. テスト
+### 4. テスト
 
 ```bash
 python -m pytest
@@ -66,7 +73,5 @@ python -m pytest
 
 
 ## 今後やりたいこと
-
-- 本物のLLM連携(現在は仮の関数)
 
 - INFOにエラー文がはいっているものや設定したエラー文にしか対応できないので拾える範囲を広げたい

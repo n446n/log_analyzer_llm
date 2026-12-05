@@ -1,4 +1,5 @@
 from pathlib import Path
+import anthropic
 
 def read_log(log_file):
     with open(log_file, encoding="utf-8-sig") as f:
@@ -17,7 +18,15 @@ def find_errors(lines):
     return result
 
 def explain_errors(errors):
-    return "原因の候補: データベースの接続に失敗した可能性があります(仮)"
+    client = anthropic.Anthropic()
+    message = client.messages.create(
+        model="claude-haiku-5-5",
+        max_tokens=500,
+        messages=[{"role": "user", "content": build_prompt(errors)}],
+    )
+    for block in message.content:
+        if block.type == "text":
+            return block.text
 
 def build_prompt(errors):
     prompt = "以下のログから、考えられる原因の候補を、日本語で簡潔に挙げてください。確定ではなく、候補として答えてください。"

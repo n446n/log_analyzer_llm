@@ -2,10 +2,12 @@ from fastapi.testclient import TestClient
 import api_analyzer
 import pytest
 import storage
+import analyzer
 
 @pytest.fixture
 def tmp_client(tmp_path, monkeypatch):
     monkeypatch.setattr(storage, "DB_FILE", str(tmp_path / "test.db"))
+    monkeypatch.setattr(analyzer, "explain_errors", lambda errors: "原因の候補: テスト用")
     storage.create_db()
     return TestClient(api_analyzer.app)
 
