@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang = "ja">
+<head>
+    <meta charset="UTF-8">
+    <title>log analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="top">
+        <h1>log analyzer</h1>
+        <div id="samples">
+            <p class="rink">サンプルログのダウンロード</p>
+            <a href="sample_log/normal.log" download>normal.log</a>
+            <a href="sample_log/error.log" download>error.log</a>
+        </div>
+    </div>
+    <p class="note">外部のAIサービスへ送信されるため本物のログは入れないでください。</p>
+    <div id="drop-log">ここに.logファイルをドロップ<img src="image/file-icon.svg" alt="ファイルアイコン"></div>
+    <div id="ans"></div>
+    <div id="alz" style="white-space: pre-wrap"></div>
+    <div id="ai" style="white-space: pre-wrap"></div>
+    <script src="script.js"></script>
+</body>
+</html>

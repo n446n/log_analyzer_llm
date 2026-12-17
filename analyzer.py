@@ -29,7 +29,7 @@ def explain_errors(errors):
             return block.text
 
 def build_prompt(errors):
-    prompt = "以下のログから、考えられる原因の候補を、日本語で簡潔に挙げてください。確定ではなく、候補として答えてください。候補は3つまでにしてください"
+    prompt = "以下のログから、考えられる原因の候補を、日本語で簡潔に挙げてください。確定ではなく、候補として答えてください。候補は3つまでにしてくださいMarkdownの記号（**や#など）は使わず、普通の文章で書いてください。"
     error_lines_text = "\n".join(errors)
     return prompt + "\n" + error_lines_text
 

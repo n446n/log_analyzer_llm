@@ -3,6 +3,7 @@ import analyzer
 import storage
 from pydantic import BaseModel
 from pathlib import Path
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
 
@@ -17,12 +18,17 @@ def analyze(request: LogRequest):
         raise HTTPException(status_code=400, detail="log_text is empty")
     lines = request.log_text.splitlines()
     error_lines = analyzer.find_errors(lines)
+    ai_error = None
     if len(error_lines) > 0:
-        explanation = analyzer.explain_errors(error_lines)
+        try:
+            explanation = analyzer.explain_errors(error_lines)
+        except Exception:
+            explanation = None
+            ai_error = "AI の説明は取得できませんでした"
     else:
         explanation = None
     storage.save_result(error_lines, explanation)
-    return{"found": len(error_lines) > 0, "error_lines": error_lines, "explanation": explanation}
+    return{"found": len(error_lines) > 0, "error_lines": error_lines, "explanation": explanation, "ai_error": ai_error}
 
 @app.post("/analyze-folder")
 def check_folder():
@@ -41,4 +47,6 @@ def check_folder():
 @app.get("/history")
 def check_history():
     return storage.get_history()
+
+app.mount("/", StaticFiles(directory="static", html=True), name="")
     
