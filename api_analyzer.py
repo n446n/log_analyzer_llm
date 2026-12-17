@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 import analyzer
 import storage
+import os
 from pydantic import BaseModel
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
@@ -24,7 +25,10 @@ def analyze(request: LogRequest):
             explanation = analyzer.explain_errors(error_lines)
         except Exception:
             explanation = None
-            ai_error = "AI の説明は取得できませんでした"
+            if os.environ.get("ANTHROPIC_API_KEY"):
+                ai_error = "AI の分析は取得できませんでした"
+            else:
+                ai_error = "APIキーが設定されていないため、AI の分析は無効です"
     else:
         explanation = None
     storage.save_result(error_lines, explanation)
@@ -37,8 +41,12 @@ def check_folder():
     result = analyzer.analyze_folder("logs")
     for file_name, error_lines in result.items():
         if len(error_lines) > 0:
-            explanation = analyzer.explain_errors(error_lines)
-            storage.save_result(error_lines, explanation, file_name)
+            try:
+                explanation = analyzer.explain_errors(error_lines)
+                storage.save_result(error_lines, explanation, file_name)
+            except Exception:
+                explanation = None
+                storage.save_result(error_lines, explanation, file_name)                
         else:
             explanation = None
             storage.save_result(error_lines, explanation, file_name)
